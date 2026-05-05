@@ -1,0 +1,448 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>The Season Ahead · Costa Palmas</title>
+<meta name="description" content="Six signature weekends by the Sea of Cortez, from Chef's Table to Bisbee's. Plan your season at Costa Palmas.">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&display=swap" rel="stylesheet">
+
+<style>
+  /* ===== Pitch (custom monospace) ===== */
+  @font-face {
+    font-family: 'Pitch';
+    font-style: normal;
+    font-weight: 400;
+    font-display: swap;
+    src: url('fonts/Pitch-Regular.woff2') format('woff2'),
+         url('fonts/Pitch-Regular.woff') format('woff');
+  }
+
+  /* ===== Brand tokens (from email reference) ===== */
+  :root {
+    --bg:           #ECE4D6;
+    --bg-deep:      #E0D6C3;
+    --ink:          #1A1A1A;
+    --ink-soft:     #2B2B28;
+    --body:         #3A3A36;
+    --terracotta:   #B8693F;
+    --terracotta-2: #C75C3D;
+    --bronze:       #8C6A3F;
+    --bone:         #F5EEE3;
+
+    --serif: 'Cormorant Garamond', Georgia, 'Times New Roman', serif;
+    --mono:  'Pitch', 'Courier New', Courier, monospace;
+  }
+
+  *, *::before, *::after { box-sizing: border-box; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--ink-soft);
+    font-family: var(--mono);
+    font-size: 14px;
+    line-height: 1.65;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    overflow-x: hidden;
+  }
+
+  img { display: block; max-width: 100%; height: auto; }
+
+  a { color: var(--terracotta); text-decoration: none; }
+
+  /* ===== Type system ===== */
+  .serif { font-family: var(--serif); }
+  .mono  { font-family: var(--mono); }
+
+  .eyebrow {
+    font-family: var(--mono);
+    font-size: 11px;
+    letter-spacing: 0.28em;
+    text-transform: uppercase;
+    color: var(--bronze);
+    margin: 0;
+  }
+
+  .display {
+    font-family: var(--serif);
+    font-weight: 500;
+    font-size: clamp(40px, 6.4vw, 72px);
+    line-height: 1.02;
+    letter-spacing: -0.014em;
+    color: var(--ink);
+    margin: 0;
+  }
+  .display em {
+    font-style: italic;
+    font-weight: 400;
+    letter-spacing: -0.01em;
+  }
+
+  .lede {
+    font-family: var(--mono);
+    font-size: 15px;
+    line-height: 1.8;
+    color: var(--body);
+    max-width: 56ch;
+    margin: 0;
+  }
+
+  /* ===== Page frame ===== */
+  .frame {
+    max-width: 1180px;
+    margin: 0 auto;
+    padding: 0 clamp(24px, 5vw, 80px);
+  }
+
+  /* ===== Header ===== */
+  .site-header {
+    padding-top: clamp(40px, 6vw, 72px);
+    padding-bottom: clamp(48px, 7vw, 88px);
+    text-align: center;
+  }
+  .wordmark {
+    width: clamp(220px, 28vw, 340px);
+    color: var(--ink);
+    margin: 0 auto;
+  }
+  .wordmark svg { width: 100%; height: auto; fill: currentColor; }
+
+  /* ===== Hero / intro ===== */
+  .intro {
+    padding-bottom: clamp(72px, 10vw, 128px);
+    text-align: center;
+  }
+
+  .intro__eyebrow { margin-bottom: clamp(28px, 4vw, 44px); }
+
+  .intro__lede {
+    margin: clamp(36px, 5vw, 56px) auto 0;
+    max-width: 56ch;
+  }
+  .intro__lede .lede { margin: 0 auto; }
+
+  /* Decorative season meta — small editorial detail */
+  .season-meta {
+    font-size: 11px;
+    letter-spacing: 0.28em;
+    text-transform: uppercase;
+    color: var(--bronze);
+    margin-top: 28px;
+  }
+
+  /* ===== Events grid ===== */
+  .events {
+    padding-bottom: clamp(72px, 10vw, 120px);
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: clamp(64px, 8vw, 112px) clamp(40px, 6vw, 96px);
+  }
+  @media (min-width: 760px) {
+    .events { grid-template-columns: repeat(2, 1fr); }
+  }
+
+  .event {
+    display: flex;
+    flex-direction: column;
+    /* reveal */
+    opacity: 0;
+    transform: translateY(24px);
+    transition: opacity 1s ease, transform 1s ease;
+  }
+  .event.is-visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  .event__media {
+    display: block;
+    overflow: hidden;
+    background: var(--bg-deep);
+    aspect-ratio: 4 / 5;
+    margin-bottom: 28px;
+    position: relative;
+  }
+  .event__media img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 1.4s cubic-bezier(0.2, 0.6, 0.2, 1);
+  }
+  .event__media:hover img {
+    transform: scale(1.04);
+  }
+
+  .event__date {
+    font-family: var(--mono);
+    font-size: 11px;
+    letter-spacing: 0.24em;
+    text-transform: uppercase;
+    color: var(--terracotta);
+    margin: 0 0 6px 0;
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+
+  .new-flag {
+    display: inline-block;
+    padding: 3px 9px 2px;
+    background: var(--terracotta-2);
+    color: var(--bone);
+    font-size: 9px;
+    letter-spacing: 0.22em;
+    border-radius: 2px;
+    line-height: 1;
+  }
+
+  .event__caption {
+    font-family: var(--serif);
+    font-style: italic;
+    font-weight: 400;
+    font-size: clamp(15px, 1.4vw, 17px);
+    line-height: 1.4;
+    color: var(--bronze);
+    margin: 0 0 10px 0;
+  }
+
+  .event__title {
+    font-family: var(--serif);
+    font-weight: 500;
+    font-size: clamp(32px, 3.4vw, 44px);
+    line-height: 1.05;
+    letter-spacing: -0.012em;
+    color: var(--ink);
+    margin: 0 0 18px 0;
+  }
+
+  .event__body {
+    font-family: var(--mono);
+    font-size: 14px;
+    line-height: 1.75;
+    color: var(--body);
+    margin: 0 0 18px 0;
+  }
+  @media (min-width: 760px) {
+    .event__body { font-size: 13px; }
+  }
+
+  .event__link {
+    font-family: var(--mono);
+    font-size: 11px;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--terracotta);
+    border-bottom: 1px solid var(--terracotta);
+    padding: 6px 0 4px;
+    align-self: flex-start;
+    transition: color 0.3s ease, border-color 0.3s ease;
+    margin-top: auto;
+    min-height: 24px;
+    display: inline-block;
+  }
+  .event__link:hover {
+    color: var(--ink);
+    border-bottom-color: var(--ink);
+  }
+
+  /* Push body up so links align across cards even with varying body lengths */
+  .event__body { flex: 1 1 auto; }
+
+  /* ===== Footer ===== */
+  .site-footer {
+    border-top: 1px solid rgba(140, 106, 63, 0.25);
+    padding: clamp(40px, 5vw, 64px) 0 clamp(40px, 5vw, 56px);
+    text-align: center;
+  }
+  .site-footer__cta {
+    font-family: var(--serif);
+    font-style: italic;
+    font-size: clamp(22px, 2.6vw, 28px);
+    color: var(--ink);
+    margin: 0 0 24px 0;
+    line-height: 1.4;
+  }
+  .site-footer__body {
+    font-family: var(--mono);
+    font-size: 14px;
+    line-height: 1.8;
+    color: var(--body);
+    max-width: 56ch;
+    margin: 0 auto 36px;
+  }
+  .site-footer__meta {
+    font-family: var(--mono);
+    font-size: 11px;
+    letter-spacing: 0.28em;
+    text-transform: uppercase;
+    color: var(--bronze);
+    margin: 0;
+  }
+</style>
+</head>
+<body>
+
+<div class="frame">
+
+  <header class="site-header">
+    <a href="#" class="wordmark" aria-label="Costa Palmas">
+      <img src="images/costa-palmas-wordmark.svg" alt="Costa Palmas" />
+    </a>
+  </header>
+
+  <section class="intro">
+    <div>
+      <p class="eyebrow intro__eyebrow">The Season Ahead</p>
+      <h1 class="display serif">
+        Signature Weekends by<br>
+        the <em>Sea of Cortez</em>
+      </h1>
+      <p class="season-meta">Summer&nbsp;MMXXVI · East&nbsp;Cape · Baja&nbsp;California&nbsp;Sur</p>
+    </div>
+    <div class="intro__lede">
+      <p class="lede mono">
+        From Memorial Day through the close of summer, Costa Palmas opens
+        the season with six signature weekends on the East Cape, a
+        calendar of culinary tables, ocean adventure, and celebrations
+        along Baja's most striking coastline. A preview below; let
+        us know which one we can start planning for you.
+      </p>
+    </div>
+  </section>
+
+  <section class="events" aria-label="Six signature weekends">
+
+    <article class="event">
+      <a href="https://chefstablecp.com/" class="event__media">
+        <img src="images/chefs-table.png" alt="Chef's Table at Delphine — shared coastal dining">
+      </a>
+      <p class="event__date mono">May 22–24, 2026 · Memorial Day</p>
+      <p class="event__caption">Three days of fire, flavor, and shared tables.</p>
+      <h2 class="event__title serif">Chef's Table</h2>
+      <p class="event__body mono">
+        A family-style culinary Memorial Day weekend where Costa Palmas'
+        resident world-class chefs welcome celebrated guest chefs for three
+        days of fire, flavor, and shared tables on the East Cape.
+      </p>
+      <a href="https://chefstablecp.com/" class="event__link mono">chefstablecp.com</a>
+    </article>
+
+    <article class="event">
+      <a href="https://eastcapeframes.com/" class="event__media">
+        <img src="images/east-cape-frames.png" alt="East Cape Frames — ocean swimming and film weekend">
+      </a>
+      <p class="event__date mono">June 4–7, 2026 <span class="new-flag">New</span></p>
+      <p class="event__caption">Ocean stories on screen and in the deep.</p>
+      <h2 class="event__title serif">East Cape Frames</h2>
+      <p class="event__body mono">
+        Our first-ever film weekend. Ocean documentaries, diving, and talks
+        with filmmakers. Family friendly, with many ocean-inspired events
+        outside of the films.
+      </p>
+      <a href="https://eastcapeframes.com/" class="event__link mono">eastcapeframes.com</a>
+    </article>
+
+    <article class="event">
+      <a href="https://yachtrendezvouscp.com/" class="event__media">
+        <img src="images/yacht-rendezvous.png" alt="Yacht Rendezvous on the Sea of Cortez">
+      </a>
+      <p class="event__date mono">June 19–21, 2026</p>
+      <p class="event__caption">A soirée at sea, a course set for somewhere quieter.</p>
+      <h2 class="event__title serif">Yacht Rendezvous</h2>
+      <p class="event__body mono">
+        A celebratory weekend of yachting at sea. A Delphine soirée and a
+        cruise to a secret coastal destination along the Sea of Cortez.
+      </p>
+      <a href="https://yachtrendezvouscp.com/" class="event__link mono">yachtrendezvouscp.com</a>
+    </article>
+
+    <article class="event">
+      <div class="event__media">
+        <img src="images/4th-of-july.png" alt="4th of July weekend — beach club with yellow umbrellas">
+      </div>
+      <p class="event__date mono">July 3–5, 2026</p>
+      <p class="event__caption">Fireworks over the Cortés, bonfires after.</p>
+      <h2 class="event__title serif">4th of July Weekend</h2>
+      <p class="event__body mono">
+        Sun-drenched beach days, water adventures, and festive moments by
+        the sea. The celebration culminates with a signature beachside BBQ,
+        live DJ, and a spectacular fireworks display over the Sea of Cortés,
+        followed by bonfires on the sand.
+      </p>
+    </article>
+
+    <article class="event">
+      <div class="event__media">
+        <img src="images/bisbees.png" alt="Bisbee's Offshore Fishing Tournament — fleet at sea">
+      </div>
+      <p class="event__date mono">July 28 – Aug 1, 2026</p>
+      <p class="event__caption">When the fleet comes home, the marina answers.</p>
+      <h2 class="event__title serif">Bisbee's Fishing Tournament</h2>
+      <p class="event__body mono">
+        As boats gather along the East Cape of Baja for the legendary
+        Bisbee's Offshore Tournament, Costa Palmas Marina comes alive with
+        the energy of the season, welcoming competitors, crews, and
+        spectators for a thrilling week of high-stakes sportfishing and
+        unforgettable catches.
+      </p>
+    </article>
+
+    <article class="event">
+      <div class="event__media">
+        <img src="images/labor-day.png" alt="Labor Day weekend — friends in the Sea of Cortez">
+      </div>
+      <p class="event__date mono">Sept 4–7, 2026</p>
+      <p class="event__caption">An effortless, adventurous goodbye to the season.</p>
+      <h2 class="event__title serif">Labor Day Weekend</h2>
+      <p class="event__body mono">
+        Wakeboarding, coastal exploration, and Aventura-led excursions by
+        day. French beats at Delphine, smash burgers from Mozza Pronto, and
+        tequila cocktails at Chiki by night. An effortless, adventurous
+        close to the season, Costa Palmas style.
+      </p>
+    </article>
+
+  </section>
+
+  <footer class="site-footer">
+    <p class="site-footer__cta serif">
+      Tell us which weekend we can start planning for you.
+    </p>
+    <p class="site-footer__body mono">
+      Our Private Office is on hand to shape the trip you have in mind:
+      a romantic escape for two, a weekend with the family, a girls' trip,
+      or a few days devoted to golf and the fish that get away. We'll see to
+      every detail. You need only pack a bag.
+    </p>
+    <p class="site-footer__meta mono">Costa Palmas · East Cape · Baja California Sur</p>
+  </footer>
+
+</div>
+
+<script>
+  // Stagger-reveal events on scroll
+  const events = document.querySelectorAll('.event');
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach((entry) => {
+      if (entry.isIntersecting) {
+        const idx = Array.from(events).indexOf(entry.target);
+        const delay = (idx % 2) * 120;
+        setTimeout(() => entry.target.classList.add('is-visible'), delay);
+        io.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
+
+  events.forEach(el => io.observe(el));
+</script>
+
+</body>
+</html>
